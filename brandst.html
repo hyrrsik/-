@@ -1,0 +1,433 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>brandst</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="brandst: небольшой онлайн-журнал о популярных брендах одежды. Шесть статей (Befree, Lime, Levi's, Zara, H&M, Burberry) об истории марок и происхождении их названий, раздел о способах придумать имя, выводы и список источников. Минималистичный fashion-журнал, школьный индивидуальный проект.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&display=swap&subset=cyrillic,latin">
+<style>
+/* Layout: editorial magazine. Sticky slim masthead, airy hero with a photo composition,
+   card grid, then long-form article view swapped in by hash routing (#brand-xxx). */
+:root{
+  --bg:#F4F1EB; --surface:#FBFAF7; --ink:#20241F; --accent:#A95F46; --accent-ink:#8C4A33;
+  --sand:#E6DCC9; --olive:#6E7559; --grey:#6F716B; --line:rgba(32,36,31,.14);
+  --display:'Playfair Display',Georgia,'Times New Roman',serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+.wrap{width:100%;max-width:1220px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--grey)}
+.eyebrow.acc{color:var(--accent-ink)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+section{scroll-margin-top:72px}
+
+/* masthead */
+.mast{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(244,241,235,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.logo{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.02em;text-decoration:none;line-height:1}
+.logo i{font-style:normal;color:var(--accent)}
+.nav{display:flex;gap:30px}
+.nav a{font-size:14px;text-decoration:none;color:var(--ink);padding:6px 0;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.nav a:hover{border-color:var(--accent);color:var(--accent-ink)}
+
+/* hero */
+.hero{padding-block:clamp(32px,6vw,72px) clamp(48px,7vw,96px);overflow-x:clip}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,88px);align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.6vw,5.6rem);font-weight:500;margin:22px 0 26px}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero p.lead{font-size:clamp(1.02rem,1.5vw,1.18rem);max-width:30em;color:#3A3F38}
+.btn{display:inline-flex;align-items:center;gap:12px;margin-top:34px;padding:15px 26px;background:var(--ink);color:var(--surface);text-decoration:none;font-size:14px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;transition:background .25s}
+.btn:hover{background:var(--accent)}
+.btn span{transition:transform .25s}.btn:hover span{transform:translateX(4px)}
+.collage{position:relative;padding:0 0 44px 44px}
+.collage .main{aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
+.collage .main img{width:100%;height:100%;object-fit:cover;object-position:52% 50%;filter:saturate(.85)}
+.collage .sand{position:absolute;right:-18px;top:-18px;width:62%;height:62%;background:var(--sand);z-index:-1}
+.collage .small{position:absolute;left:0;bottom:0;width:36%;aspect-ratio:3/4;border:8px solid var(--bg);overflow:hidden;background:var(--sand)}
+.collage .small img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.collage .cap{position:absolute;right:0;bottom:6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
+
+/* section heads */
+.sec{padding-block:clamp(56px,8vw,112px)}
+.sec-head{max-width:40rem;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head h2{font-size:clamp(2.1rem,4.6vw,3.5rem);margin:14px 0 16px}
+.sec-head p{color:#3A3F38}
+
+/* brand cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px}
+.card{display:block;text-decoration:none}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.04)}
+.card .eyebrow{margin-top:16px;display:block}
+.card h3{font-size:clamp(1.2rem,2.2vw,1.7rem);margin:6px 0 8px;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+.card p{font-size:15px;color:#4A4F48;line-height:1.5}
+.more{display:inline-block;margin-top:14px;font-size:14px;color:var(--accent-ink);font-weight:500;border-bottom:1px solid currentColor;padding-bottom:2px}
+.card:hover .more{color:var(--ink)}
+
+/* names */
+.names{background:var(--surface);border-block:1px solid var(--line)}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.way{padding:28px 24px 32px 0;display:flex;flex-direction:column;gap:12px}
+.way+.way{padding-left:24px;border-left:1px solid var(--line)}
+.way .n{font-family:var(--display);font-style:italic;font-size:2.4rem;color:var(--accent);line-height:1}
+.way h3{font-size:1.45rem;line-height:1.15}
+.way p{font-size:15px;color:#4A4F48;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.chip{font-size:13px;text-decoration:none;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--bg);transition:all .2s}
+a.chip:hover{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.strip{margin-top:clamp(40px,6vw,72px);height:clamp(70px,12vw,150px);overflow:hidden;background:var(--sand)}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(.8)}
+
+/* conclusions */
+.concl .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.concl h2{font-size:clamp(2.1rem,4.6vw,3.6rem);margin:14px 0 0;position:sticky;top:96px}
+.points{list-style:none;padding:0;border-top:1px solid var(--ink)}
+.points li{padding:18px 0 18px 34px;border-bottom:1px solid var(--line);position:relative;font-size:1.05rem}
+.points li::before{content:"";position:absolute;left:0;top:33px;width:20px;height:1px;background:var(--accent)}
+.verdict{margin-top:40px;padding:clamp(24px,4vw,40px);background:var(--sand)}
+.verdict h3{font-size:1.5rem;margin-bottom:14px}
+.verdict p+p{margin-top:12px}
+
+/* sources + footer */
+.src{padding-block:0 clamp(56px,8vw,96px)}
+.src h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:12px 0 28px}
+.srclist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.srclist h3{font-family:var(--body);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--olive);margin-bottom:8px}
+.srclist ul,.artsrc ul{list-style:none;padding:0;display:grid;gap:6px}
+.srclist a,.artsrc a{font-size:14.5px;color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+.note{margin-top:32px;font-size:13.5px;color:var(--grey);max-width:44rem}
+footer{background:var(--ink);color:#D9D6CC;padding-block:36px calc(36px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:baseline}
+footer .logo{color:#F4F1EB;font-size:22px}
+footer small{font-size:13.5px;letter-spacing:.03em}
+
+/* article */
+#article{display:none}
+.art-top{padding-block:28px 0}
+.back{display:inline-flex;gap:10px;align-items:center;font-size:14px;text-decoration:none;color:var(--accent-ink);font-weight:500;border-bottom:1px solid transparent}
+.back:hover{border-color:currentColor}
+.art-hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,6vw,80px);align-items:end;padding-block:clamp(28px,5vw,56px) clamp(40px,6vw,72px)}
+.wm{margin:18px 0 22px;line-height:.95;overflow-wrap:anywhere}
+.wm-befree{font-family:var(--body);font-weight:700;letter-spacing:-.05em;font-size:clamp(3.4rem,12vw,8.4rem)}
+.wm-lime{font-family:var(--body);font-weight:500;letter-spacing:-.04em;font-size:clamp(4rem,14vw,9.4rem)}
+.wm-levis{font-family:var(--display);font-weight:800;letter-spacing:.01em;font-size:clamp(3.4rem,12vw,8rem);text-transform:uppercase}
+.wm-zara{font-family:var(--display);font-weight:400;letter-spacing:.2em;font-size:clamp(3.4rem,12vw,8.2rem);text-transform:uppercase;margin-right:-.2em}
+.wm-hm{font-family:var(--body);font-weight:700;letter-spacing:-.03em;font-size:clamp(4.6rem,16vw,11rem)}
+.wm-burberry{font-family:var(--display);font-weight:500;letter-spacing:.14em;font-size:clamp(2.3rem,8.6vw,5.8rem);text-transform:uppercase}
+.wm .dot{color:var(--accent)}
+.art-hero .lead{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:30em;color:#3A3F38}
+.art-ph{overflow:hidden;background:var(--sand);aspect-ratio:4/5}
+.art-ph.land{aspect-ratio:4/3}
+.art-ph img{width:100%;height:100%;object-fit:cover}
+.art-hero .wrap.ban{grid-template-columns:1fr;align-items:start}
+.art-ph.ban{aspect-ratio:2047/325;min-height:110px;max-width:none}
+.facts{background:var(--surface);border-block:1px solid var(--line)}
+.facts dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0}
+.facts div{padding:22px 20px 22px 0}
+.facts div+div{padding-left:20px;border-left:1px solid var(--line)}
+.facts dt{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+.facts dd{font-family:var(--display);font-size:1.15rem;line-height:1.3}
+.prose{max-width:46rem;margin:0 auto;padding:clamp(40px,6vw,72px) var(--gutter-r) 0 var(--gutter-l)}
+.prose section{margin-bottom:clamp(36px,5vw,56px)}
+.prose h2{font-size:clamp(1.7rem,3.2vw,2.3rem);margin:10px 0 18px}
+.prose p+p{margin-top:16px}
+.fact{background:var(--sand);padding:clamp(22px,4vw,36px)}
+.fact p{font-family:var(--display);font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.45;margin-top:10px}
+.sum{border-top:1px solid var(--ink);padding-top:24px}
+.artsrc{margin-top:8px;padding-top:20px;border-top:1px solid var(--line)}
+.artsrc .eyebrow{display:block;margin-bottom:8px}
+.pn{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:clamp(40px,6vw,72px)}
+.pn a{padding:28px 0;text-decoration:none;display:flex;flex-direction:column;gap:4px}
+.pn a+a{text-align:right;border-left:1px solid var(--line);padding-left:20px}
+.pn a:first-child{padding-right:20px}
+.pn b{font-family:var(--display);font-weight:500;font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em;transition:color .2s}
+.pn a:hover b{color:var(--accent)}
+
+/* tablet / mobile */
+@media (max-width:900px){
+  .hero .wrap,.art-hero .wrap,.concl .wrap{grid-template-columns:1fr}
+  .collage{max-width:520px;padding-left:36px}
+  .concl h2{position:static}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}
+  .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .way:nth-child(3){padding-left:0;border-left:0}
+  .way:nth-child(n+3){border-top:1px solid var(--line)}
+  .art-ph{max-width:520px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .nav{gap:14px}.nav a{font-size:13px}
+  .logo{font-size:21px}
+  .grid{gap:28px 12px}
+  .card h3{font-size:1.02rem;letter-spacing:.02em}
+  .card p{font-size:13.5px}
+  .more{font-size:13px;margin-top:10px}
+  .ways{grid-template-columns:1fr}
+  .way,.way+.way{padding:22px 0;border-left:0}
+  .way+.way{border-top:1px solid var(--line)}
+  .srclist{grid-template-columns:1fr}
+  .facts div,.facts div+div{padding:14px 0;border-left:0}
+  .facts div+div{border-top:1px solid var(--line)}
+  .pn b{font-size:1.05rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="brandst, на главную">brandst<i>.</i></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#home">Главная</a>
+      <a href="#brands">Бренды</a>
+      <a href="#names">Названия</a>
+      <a href="#conclusions">Выводы</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow acc">Индивидуальный проект · 11 класс</div>
+        <h1>У каждого имени есть <em>история</em></h1>
+        <p class="lead">Популярные бренды одежды: как появились известные марки, что означают их названия и какие идеи стоят за ними.</p>
+        <a class="btn" href="#brands">Исследовать бренды <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="collage">
+        <div class="sand"></div>
+        <div class="main"><img src="img/hero.jpg" alt="Чёрно-белая фотография моделей в длинных платьях на подиуме в дымке"></div>
+        <div class="small"><img src="img/lime.jpg" alt="Модель в светлом трикотаже и длинной юбке с сумкой"></div>
+        <figcaption class="cap">Имена · Образы · Истории</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="brands" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Журнал</div>
+        <h2>Истории брендов</h2>
+        <p>Шесть марок — шесть разных историй происхождения. Выбери бренд, чтобы узнать, что стоит за его названием.</p>
+      </div>
+      <div class="grid" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="sec names" id="names">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Классификация</div>
+        <h2>Откуда берутся имена?</h2>
+        <p>Названия шести брендов делятся на четыре группы. Нажми на пример, чтобы перейти к статье.</p>
+      </div>
+      <div class="ways">
+        <article class="way">
+          <div class="n">01</div>
+          <h3>Фамилия основателя</h3>
+          <p>Название связано с человеком, который создал компанию.</p>
+          <div class="chips"><a class="chip" href="#brand-levis">Levi’s</a><a class="chip" href="#brand-burberry">Burberry</a></div>
+        </article>
+        <article class="way">
+          <div class="n">02</div>
+          <h3>Символика и ассоциации</h3>
+          <p>Название передаёт определённую идею, настроение или образ.</p>
+          <div class="chips"><a class="chip" href="#brand-befree">Befree</a><a class="chip" href="#brand-lime">Lime</a></div>
+        </article>
+        <article class="way">
+          <div class="n">03</div>
+          <h3>Изменение первоначального названия</h3>
+          <p>Название появилось в результате изменения первоначального варианта.</p>
+          <div class="chips"><a class="chip" href="#brand-zara">Zara</a></div>
+        </article>
+        <article class="way">
+          <div class="n">04</div>
+          <h3>Сокращение</h3>
+          <p>Полное название компании превратилось в короткое и удобное обозначение.</p>
+          <div class="chips"><a class="chip" href="#brand-hm">H&amp;M</a></div>
+        </article>
+      </div>
+      <div class="strip"><img src="img/strip.jpg" alt="Фрагмент подиумного показа: полосатая рубашка и сумка"></div>
+    </div>
+  </section>
+
+  <section class="sec concl" id="conclusions">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow acc">Выводы</div>
+        <h2>Название — часть идентичности бренда</h2>
+      </div>
+      <div>
+        <ul class="points">
+          <li>Название помогает сделать бренд узнаваемым.</li>
+          <li>Короткие названия проще произносить и запоминать.</li>
+          <li>За названием может скрываться интересная история.</li>
+          <li>Название может отражать философию и ценности компании.</li>
+          <li>Удачное имя помогает бренду выделяться среди конкурентов.</li>
+        </ul>
+        <div class="verdict">
+          <h3>Итог проекта</h3>
+          <p>Мы рассмотрели шесть брендов и увидели четыре способа появления названия: фамилия основателя (Levi’s, Burberry), идея и образ (Befree, Lime), изменение первоначального варианта (Zara) и сокращение (H&amp;M). Разные пути привели к одному результату: имя стало неотделимо от самой марки.</p>
+          <p>Название работает как первое знакомство с брендом. Оно быстро сообщает происхождение, характер или обещание марки, а короткая и понятная форма помогает ему запоминаться и превращаться в логотип. История названия добавляет эмоциональную ценность, если её можно подтвердить фактами. Поэтому название нельзя считать случайной деталью: это часть идентичности бренда, рядом с его стилем, качеством и ценностями.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="src" id="sources">
+    <div class="wrap">
+      <div class="eyebrow">Проверка фактов</div>
+      <h2>Источники информации</h2>
+      <div class="srclist" id="srclist"></div>
+      <p class="note">Фотографии взяты из материалов проекта. Логотипы в статьях набраны шрифтом, это оформление названий, а не официальные знаки брендов: они защищены правами их владельцев.</p>
+    </div>
+  </section>
+</main>
+
+<main id="article" aria-live="polite"></main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#home">brandst<i>.</i></a>
+    <small>Индивидуальный проект ученицы 11 класса</small>
+  </div>
+</footer>
+
+<script>
+var BRANDS=[
+{id:'befree',name:'BEFREE',wm:'befree',cls:'wm-befree',img:'befree',pos:'50% 30%',country:'Россия',year:'2002',
+ short:'Свобода самовыражения и индивидуальность.',
+ lead:'Российский бренд одежды, обуви и аксессуаров. Его имя звучит как призыв: «будь свободен».',
+ facts:[['Страна','Россия'],['Запуск','2002 год'],['Основа','Фабрика «Первомайская заря»'],['Название','Be Free — «будь свободен»'],['Способ','Символика и ассоциации']],
+ history:['Befree появился в 2002 году на базе фабрики «Первомайская заря». У этой фабрики длинная история: в 1964 году на её основе создали производственное объединение «Первомайская заря».','В 2005 году акционеры «Первомайской зари» основали Melon Fashion Group. Сегодня в этой группе развивается и Befree: бренд делает одежду, обувь и аксессуары для молодой аудитории.'],
+ origin:['Название выбрали в 2002 году для нового молодёжного бренда. Оно составлено из двух английских слов, be и free, и отражает главную идею марки: свободу самовыражения.','Английское имя хорошо подходило молодёжной марке и легко читалось в логотипе.'],
+ meaning:['Be Free переводится как «будь свободен». Это не описание товара, а обращение к покупателю: выбирай, сочетай и носи одежду так, как нравится тебе.','Имя связывает одежду, обувь и аксессуары с внутренним миром человека, его индивидуальностью и желанием быть собой.'],
+ fact:'В названии Be Free слово «be» стоит в повелительном наклонении. Бренд буквально обращается к покупателю с призывом, и поэтому имя работает как короткий девиз.',
+ sum:'Befree показывает, как название может нести идею. Оно не рассказывает о фабрике или основателе, а передаёт настроение, которое хочет разделить молодой покупатель.',
+ src:[['Melon Fashion Group: история компании','https://www.melonfashion.com/about/history/']]},
+
+{id:'lime',name:'LIME',wm:'lime',cls:'wm-lime',img:'lime',pos:'50% 30%',country:'Россия',year:'2008',
+ short:'Свежесть, яркость и лёгкость в каждый день.',
+ lead:'Российский бренд, который вырос из магазина женской одежды в большую fashion-сеть.',
+ facts:[['Страна','Россия'],['На рынке','с 2008 года'],['Город создания','Самара'],['Название','Lime — «лайм»'],['Способ','Символика и ассоциации']],
+ history:['Lime работает на российском рынке с 2008 года, по данным РБК, бренд создан в Самаре. Сначала это был магазин женской одежды: лаконичные базовые вещи на каждый день, без лишних деталей.','Постепенно бренд рос. Появились обувь, аксессуары и парфюмерия, а в 2022 году Lime объявил о запуске мужской и детской линий. К концу 2023 года у сети было больше 90 магазинов в России, она работает также в Армении, Беларуси и Казахстане. В июле 2024 года на Кузнецком Мосту в Москве открылся флагманский магазин площадью около 3000 м².'],
+ origin:['Название выбрали ради яркого, свежего образа. Концепция бренда — стильная, но не перегруженная деталями одежда на каждый день, и короткое английское слово хорошо подходит к этой идее.'],
+ meaning:['Lime переводится как «лайм». Этот цитрус вызывает ассоциации со свежестью, яркостью и лёгкостью. Так же задуман и стиль бренда: чистый, простой, без перегруженности.','Название не объясняет, что продаётся, но сразу создаёт настроение. Поэтому оно подошло и женской одежде, и позже мужским и детским коллекциям, обуви и аксессуарам.'],
+ fact:'Первый московский флагман Lime на Кузнецком Мосту занимает около 3000 м². Бренд, который начинался как небольшой магазин женской одежды, пришёл в центр столицы с пятиэтажным магазином.',
+ sum:'Название Lime хорошо передаёт характер бренда и не мешает ему расти: одно короткое слово подходит и базовой одежде, и новым линиям.',
+ src:[['РБК и Retail.ru: сеть Lime','https://www.retail.ru/rbc/tradingnetworks/lime/'],['РБК: Lime запустит мужскую и детскую линии','https://www.rbc.ru/life/news/63087d8f9a7947de20e49cc1']]},
+
+{id:'levis',name:'LEVI’S',wm:'Levi’s',cls:'wm-levis',img:'levis',pos:'50% 40%',country:'США',year:'1873',
+ short:'Имя основателя, ставшее символом джинсов.',
+ lead:'Бренд назван в честь Леви Страусса, предпринимателя, который вписал своё имя в историю джинсовой одежды.',
+ facts:[['Страна','США'],['Патент','20 мая 1873 года'],['Основатель','Леви Страусс'],['Партнёр','Джейкоб Дэвис'],['Способ','Имя основателя']],
+ history:['Леви Страусс родился в Баварии. В 1853 году, в 24 года, он переехал в Сан-Франциско, чтобы открыть западный филиал оптового бизнеса своих братьев. Он торговал тканями и заметил, что старателям нужны очень прочные брюки.','Портной Джейкоб Дэвис придумал укреплять металлическими заклёпками места, которые рвутся быстрее всего: углы карманов и основание ширинки. Он предложил Леви Страуссу получить патент вместе. 20 мая 1873 года они получили патент США №139 121 на брюки с заклёпками. Так появились первые джинсы.','Сначала их носили рабочие. В середине XX века джинсы стали символом свободы и бунта, их полюбили кинозвёзды, музыканты и молодёжь.'],
+ origin:['Полное название компании Levi Strauss & Co. — это имя и фамилия основателя. Бренд Levi’s взял из него самую узнаваемую часть, имя Леви, и звучит как «вещи Леви».','Так название напрямую связало товар с человеком, который его придумал и продал.'],
+ meaning:['Для покупателя Levi’s означает прочность, повседневность и американское наследие. Имя основателя стало знаком качества: оно напоминает, что у вещи есть автор и своя история.','Оно превратилось в название целой категории: для многих «левайсы» и джинсы — почти одно и то же.'],
+ fact:'До 1960 года такие брюки назывались «waist overalls», то есть «рабочие штаны». Слово «jeans» для них закрепилось позже, когда их стала носить молодёжь.',
+ sum:'Levi’s показывает самый прямой путь к названию: имя основателя. Оно закрепило связь между вещью, человеком и репутацией, которая держится уже больше 150 лет.',
+ src:[['Levi Strauss & Co.: The History of Denim','https://www.levistrauss.com/our-story/the-history-of-denim/'],['HISTORY: 20 мая 1873 года, патент на джинсы','https://www.history.com/this-day-in-history/may-20/levi-strauss-and-jacob-davis-receive-patent-for-blue-jeans']]},
+
+{id:'zara',name:'ZARA',wm:'Zara',cls:'wm-zara',img:'zara',pos:'50% 25%',country:'Испания',year:'1975',
+ short:'Короткое имя, которое появилось почти случайно.',
+ lead:'Название Zara получилось в результате замены первоначального имени Zorba.',
+ facts:[['Страна','Испания'],['Первый магазин','1975 год'],['Город','Ла-Корунья'],['Основатель','Амансио Ортега'],['Способ','Изменение названия']],
+ history:['Амансио Ортега родился в 1936 году, в 14 лет бросил школу и начал работать в магазине рубашек. В 1963 году вместе с братом Антонио он основал компанию GOA, которая до 1975 года в основном шила для других.','В мае 1975 года Ортега открыл первый магазин Zara в испанском городе Ла-Корунья. Позже Zara вошла в группу Inditex и сделала ставку на «быструю моду»: новинки появляются в магазинах за считаные недели, а производство находится под контролем компании. Так марка вышла на мировой рынок.'],
+ origin:['Ортега хотел назвать магазин Zorba, по имени героя фильма «Грек Зорба». Однако название пришлось менять. По распространённой версии, рядом уже работал бар с таким именем. В испанском источнике сказано, что имя Zorba было занято в реестре торговых марок. Какой бы ни была подробность, итог один: вместо Zorba появилось Zara.'],
+ meaning:['У слова Zara нет переводимого значения. Его смысл появился вместе с брендом. Сначала это просто короткое имя, а потом знак быстрой, актуальной моды.','Короткое название оказалось удачным: четыре буквы легко прочитать на вывеске, произнести на любом языке и запомнить. Оно удобно помещается в логотип и не привязывает бренд к одной категории товаров.'],
+ fact:'Первое название Zorba пришло из кино. Герой фильма «Грек Зорба» стал вдохновением, но именно вынужденная замена дала бренду имя, которое знает весь мир.',
+ sum:'История Zara показывает, что вынужденное решение может оказаться удачным. Короткое, звучное имя стало важным преимуществом бренда.',
+ src:[['Ara.cat: пятьдесят лет Zara','https://en.ara.cat/business/fifty-years-of-zara-the-fashion-juggernaut_130_5578215.html']]},
+
+{id:'hm',name:'H&M',wm:'H<span class="dot">&amp;</span>M',cls:'wm-hm',img:'hm',pos:'50% 30%',country:'Швеция',year:'1947',
+ short:'Две фамилии, сжатые до двух букв.',
+ lead:'H&M — сокращение от Hennes & Mauritz: длинное название превратилось в короткий знак.',
+ facts:[['Страна','Швеция'],['Первый магазин','1947 год'],['Основатель','Эрлинг Перссон'],['Название H&M','с 1974 года'],['Способ','Сокращение']],
+ history:['Эрлинг Перссон открыл в 1947 году в шведском городе Вестерос магазин женской одежды Hennes. Идея пришла к нему после поездки в Нью-Йорк годом раньше.','В 1968 году Перссон купил стокгольмский магазин товаров для охоты и рыбалки Mauritz Widforss. Вместе с магазином в компании появился запас мужской одежды, так в ассортименте появилась мужская и детская одежда. Компания стала называться Hennes & Mauritz. В 1974 году длинное название сократилось до двух букв, H&M.'],
+ origin:['Hennes по-шведски значит «её»: первый магазин был только для женщин. Вторая часть имени, Mauritz, взята у купленного магазина Mauritz Widforss.','Название Hennes & Mauritz отразило обе части бизнеса, женскую и мужскую.'],
+ meaning:['Сокращение H&M сохранило историю в двух буквах и сделало имя удобным: его быстро читают и легко произносят на разных языках.','Знак & превратил две фамилии в единое целое, поэтому логотип узнаётся даже без расшифровки.'],
+ fact:'Hennes значит «её» по-шведски, а второе имя компании принадлежало магазину охотничьих товаров. Название одного из самых известных брендов одежды связано с охотой и рыбалкой.',
+ sum:'H&M показывает, что длинное название может превратиться в сильный короткий знак. Сокращение сохранило историю и помогло бренду стать международным.',
+ src:[['H&M Group: Our history','https://hmgroup.com/?p=312'],['Ara.cat: что означает H&M','https://en.ara.cat/business/what-does-h-m-mean-the-story-behind-the-swedish-fashion-empire_1_5749695.html']]},
+
+{id:'burberry',name:'BURBERRY',wm:'Burberry',cls:'wm-burberry',img:'burberry',pos:'50% 45%',country:'Великобритания',year:'1856',
+ short:'Фамилия, ставшая знаком британского стиля.',
+ lead:'Название Burberry — фамилия основателя Томаса Бёрберри, а сама марка стала символом практичной британской одежды.',
+ facts:[['Страна','Великобритания'],['Основан','1856 год'],['Основатель','Томас Бёрберри'],['Габардин','1879 год'],['Способ','Фамилия основателя']],
+ history:['Томас Бёрберри основал компанию в 1856 году, когда ему было 21 год. До этого он был подмастерьем торговца тканями. Свой магазин он открыл в английском городе Бейсингсток.','В 1879 году, через 23 года после основания, Бёрберри изобрёл габардин: прочную ткань, которая защищает от непогоды. Из неё шили практичную верхнюю одежду. Позже эта линия привела к знаменитым тренчам, а клетка Burberry Check и эмблема Equestrian Knight стали узнаваемыми знаками марки.'],
+ origin:['Название Burberry — фамилия основателя. Томас Бёрберри не придумывал имя для бренда: он назвал компанию так, как звали её создателя.'],
+ meaning:['Фамилия стала знаком качества. Она связана с практичной одеждой для любой погоды, британским наследием и узнаваемым стилем.','Имя человека, который сам изобрёл ткань, звучит как гарантия: за ним стоит конкретный мастер и конкретная история.'],
+ fact:'Габардин появился через 23 года после основания компании. Благодаря ему Burberry стал не просто магазином, а автором материала, из которого шили знаменитую верхнюю одежду.',
+ sum:'Burberry — пример названия, которое со временем стало больше фамилии. За ним закрепились представления о британском характере, практичности и узнаваемом стиле.',
+ src:[['Burberry: Our history','https://us.burberry.com/c/our-history']]}
+];
+
+var $=function(s){return document.querySelector(s)};
+var home=$('#home'),art=$('#article'),cards=$('#cards');
+
+cards.innerHTML=BRANDS.map(function(b){
+  return '<a class="card" href="#brand-'+b.id+'"><div class="ph"><img loading="lazy" src="img/'+b.img+'.'+(b.ext||'jpg')+'" alt="'+b.name+': фотография" style="object-position:'+b.pos+'"></div>'+
+  '<span class="eyebrow">'+b.country+' · '+b.year+'</span><h3>'+b.name+'</h3><p>'+b.short+'</p><span class="more">Читать историю →</span></a>';
+}).join('');
+
+var SRC=[['Befree',[BRANDS[0].src[0]]],['Lime',BRANDS[1].src],['Levi’s',BRANDS[2].src],['Zara',BRANDS[3].src],['H&M',BRANDS[4].src],['Burberry',BRANDS[5].src]];
+$('#srclist').innerHTML=SRC.map(function(s){
+  return '<div><h3>'+s[0]+'</h3><ul>'+s[1].map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a></li>'}).join('')+'</ul></div>';
+}).join('');
+
+function p(a){return a.map(function(t){return '<p>'+t+'</p>'}).join('')}
+function render(i){
+  var b=BRANDS[i],prev=BRANDS[(i+5)%6],next=BRANDS[(i+1)%6];
+  art.innerHTML=
+  '<div class="art-top"><div class="wrap"><a class="back" href="#brands">← Ко всем брендам</a></div></div>'+
+  '<section class="art-hero"><div class="wrap'+(b.banner?' ban':'')+'"><div><div class="eyebrow acc">'+b.country+' · '+b.year+'</div>'+
+  '<h1 class="wm '+b.cls+'" aria-label="'+b.name+'">'+b.wm+'</h1><p class="lead">'+b.lead+'</p></div>'+
+  '<div class="art-ph'+(b.land?' land':'')+(b.banner?' ban':'')+'"><img src="img/'+b.img+'.'+(b.ext||'jpg')+'" alt="'+b.name+': фотография" style="object-position:'+b.pos+'"></div></div></section>'+
+  '<section class="facts"><div class="wrap"><dl>'+b.facts.map(function(f){return '<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>'}).join('')+'</dl></div></section>'+
+  '<div class="prose">'+
+  '<section><div class="eyebrow acc">Кратко о бренде</div><h2>'+b.name.replace('’','’')+' в двух словах</h2><p>'+b.lead+'</p></section>'+
+  '<section><div class="eyebrow acc">История</div><h2>Как возникла компания</h2>'+p(b.history)+'</section>'+
+  '<section><div class="eyebrow acc">Название</div><h2>Откуда взялось имя</h2>'+p(b.origin)+'</section>'+
+  '<section><div class="eyebrow acc">Смысл</div><h2>Что означает название</h2>'+p(b.meaning)+'</section>'+
+  '<section class="fact"><div class="eyebrow acc">Интересный факт</div><p>'+b.fact+'</p></section>'+
+  '<section class="sum"><div class="eyebrow acc">Вывод</div><h2>Коротко</h2><p>'+b.sum+'</p></section>'+
+  '<div class="artsrc"><span class="eyebrow">Источники</span><ul>'+b.src.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a></li>'}).join('')+'</ul></div>'+
+  '</div>'+
+  '<div class="wrap"><nav class="pn" aria-label="Другие статьи"><a href="#brand-'+prev.id+'"><span class="eyebrow">← Предыдущая</span><b>'+prev.name+'</b></a><a href="#brand-'+next.id+'"><span class="eyebrow">Следующая →</span><b>'+next.name+'</b></a></nav></div>'+
+  '<div class="wrap" style="padding-block:32px 72px"><a class="back" href="#brands">← Ко всем брендам</a></div>';
+}
+
+var view='';
+function route(){
+  var h=decodeURIComponent(location.hash.replace('#',''));
+  var m=/^brand-(.+)$/.exec(h),idx=-1;
+  if(m){BRANDS.forEach(function(b,i){if(b.id===m[1])idx=i})}
+  if(idx>=0){
+    render(idx);home.style.display='none';art.style.display='block';view='article';
+    window.scrollTo({top:0,behavior:'auto'});
+    return;
+  }
+  var wasArticle=view==='article';
+  art.style.display='none';home.style.display='block';view='home';
+  var el=h&&h!=='home'?document.getElementById(h):null;
+  requestAnimationFrame(function(){
+    if(el){el.scrollIntoView({behavior:wasArticle?'auto':'smooth',block:'start'})}
+    else{window.scrollTo({top:0,behavior:wasArticle?'auto':'smooth'})}
+  });
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+
+</body></html>

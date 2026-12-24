@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRANDST — Создай имя своей идеи</title>
+<meta name="claude:search" content="Интерактивный сайт BRANDST на русском языке для создания названия и концепции бренда одежды. Анкета, словарь ассоциаций, генератор названий, проверка названия, подбор визуального стиля и итоговая страница «Мой бренд». Минималистичный fashion-дизайн в чёрно-белой и молочной палитре.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;500;700&family=Oswald:wght@300;500&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#111;--white:#fff;--milk:#F7F3EC;--beige:#E6DCCB;--grey:#8E8A84;--line:#D9D2C6;--serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--milk);color:var(--black);font-family:var(--sans);font-weight:300;line-height:1.6}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0 0 .5em;line-height:1.1}
+h1{font-size:clamp(3.5rem,12vw,9rem);letter-spacing:.03em}
+h2{font-size:clamp(2rem,5vw,3.4rem)}
+h3{font-size:1.4rem}
+section{padding:96px 6vw;border-bottom:1px solid var(--line)}
+.wrap{max-width:1100px;margin:0 auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.25em;font-size:.72rem;color:var(--grey);font-weight:500}
+.lead{max-width:620px;color:#444}
+header.top{position:sticky;top:0;z-index:10;background:rgba(247,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;gap:12px;flex-wrap:wrap}
+.logo{font-family:var(--serif);font-size:1.4rem;letter-spacing:.2em;font-weight:600;color:var(--black);text-decoration:none}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--black);text-decoration:none;font-size:.85rem;letter-spacing:.04em;padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover{border-bottom-color:var(--black)}
+.btn{display:inline-block;border:1px solid var(--black);background:var(--black);color:var(--white);padding:12px 22px;font:inherit;font-size:.9rem;letter-spacing:.04em;cursor:pointer;transition:all .3s ease;margin:4px 6px 4px 0}
+.btn:hover{background:transparent;color:var(--black)}
+.btn.ghost{background:transparent;color:var(--black)}
+.btn.ghost:hover{background:var(--black);color:var(--white)}
+.btn.small{padding:7px 12px;font-size:.8rem}
+.card{background:var(--white);border:1px solid var(--line);padding:24px}
+.chip{display:inline-block;border:1px solid var(--line);padding:8px 14px;margin:4px;cursor:pointer;background:var(--white);font:inherit;font-size:.9rem;transition:all .2s}
+.chip:hover{border-color:var(--black)}
+.chip[aria-pressed="true"]{background:var(--black);color:var(--white);border-color:var(--black)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(120deg,#fff 0%,var(--milk) 55%,var(--beige) 100%);text-align:center}
+.hero .wrap{width:100%}
+input[type=text],textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);background:#fff;font:inherit;color:var(--black);border-radius:0}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--black);outline-offset:1px}
+label.field{display:block;margin:14px 0 6px;font-size:.85rem;color:var(--grey)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.name-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:260px}
+.name-title{font-family:var(--serif);font-size:2.1rem;line-height:1.1;word-break:break-word}
+.meta{font-size:.85rem;color:var(--grey);margin:4px 0}
+.bar{height:6px;background:var(--line);position:relative;margin:6px 0}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--black);transition:width .6s ease}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--black);color:var(--white);padding:12px 20px;font-size:.9rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+.tile{padding:20px;border:1px solid var(--line);cursor:pointer;background:#fff;text-align:left;font:inherit;width:100%}
+.tile[aria-pressed="true"]{outline:2px solid var(--black)}
+.sw{display:flex;height:56px}
+.sw span{flex:1}
+.mock{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;position:relative}
+.mname{font-size:clamp(1.5rem,4vw,2.6rem);letter-spacing:.08em;word-break:break-word}
+.mock small{display:block;margin-top:10px;letter-spacing:.2em;font-size:.68rem;text-transform:uppercase}
+.photo{min-height:180px;background:linear-gradient(135deg,#d8cfc0 0%,#8f8577 45%,#2d2a26 100%);position:relative}
+.photo::after{content:"фото-заглушка";position:absolute;left:10px;bottom:8px;font-size:.7rem;color:#fff;letter-spacing:.1em}
+.mood{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mood div{aspect-ratio:1/1}
+.li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.mood{grid-template-columns:repeat(2,1fr)} section{padding:72px 5vw} nav ul{gap:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <nav>
+    <a class="logo" href="#top">BRANDST</a>
+    <ul>
+      <li><a href="#define">Определи</a></li>
+      <li><a href="#ideas">Идеи</a></li>
+      <li><a href="#names">Названия</a></li>
+      <li><a href="#check">Проверка</a></li>
+      <li><a href="#style">Образ</a></li>
+      <li><a href="#mybrand">Мой бренд</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Студия названий одежды</div>
+    <h1>BRANDST</h1>
+    <p style="font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,3vw,2rem)">«Создай имя своей идеи».</p>
+    <p class="lead" style="margin:18px auto 32px">Придумай название для собственного бренда одежды, определи его характер и создай уникальный визуальный образ.</p>
+    <button class="btn" data-go="define">Начать создание</button>
+    <button class="btn ghost" data-go="how">Как это работает</button>
+    <div class="grid3" style="margin-top:72px;text-align:left">
+      <div class="card"><div class="eyebrow">01</div><h3>Разработка идеи бренда</h3><p class="meta">Анкета помогает определить направление, аудиторию и ценности.</p></div>
+      <div class="card"><div class="eyebrow">02</div><h3>Создание оригинального названия</h3><p class="meta">Генератор собирает варианты из ваших слов и слогов.</p></div>
+      <div class="card"><div class="eyebrow">03</div><h3>Формирование собственного стиля</h3><p class="meta">Палитра, шрифты, мудборд и макеты этикетки и упаковки.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">Как это работает</div>
+    <h2>Три шага к собственному бренду</h2>
+    <div class="grid3" style="margin-top:32px">
+      <div class="card"><h3>1. Идея</h3><p class="meta">Ответьте на четыре вопроса и получите краткое описание концепции.</p></div>
+      <div class="card"><h3>2. Название</h3><p class="meta">Выберите слова, задайте параметры и получите не меньше десяти вариантов.</p></div>
+      <div class="card"><h3>3. Образ</h3><p class="meta">Выберите стиль, палитру и шрифт, затем посмотрите макеты.</p></div>
+    </div>
+    <p class="meta" style="margin-top:28px">Ваши ответы и выбор сохраняются в этом браузере, поэтому при следующем визите всё будет на месте.</p>
+  </div>
+</section>
+
+<section id="define">
+  <div class="wrap">
+    <div class="eyebrow">Раздел 2</div>
+    <h2>Определи свой бренд</h2>
+    <p class="lead">Выберите ответы. Их можно менять в любой момент.</p>
+    <div id="quiz" class="grid3" style="grid-template-columns:1fr 1fr;margin-top:32px"></div>
+    <div id="concept"></div>
+  </div>
+</section>
+
+<section id="ideas">
+  <div class="wrap">
+    <div class="eyebrow">Раздел 3</div>
+    <h2>Найди свои идеи</h2>
+    <p class="lead">Выберите слова из готовых подборок или добавьте свои. Отмеченные слова пойдут в генератор названий.</p>
+    <div id="cats" style="margin-top:24px"></div>
+    <div id="wordlist" style="margin-top:8px"></div>
+    <div class="row" style="margin-top:20px">
+      <input type="text" id="customIn" placeholder="Своё слово, например: wave" style="max-width:320px">
+      <button class="btn small" data-act="addCustom">Добавить слово</button>
+      <button class="btn small ghost" data-act="combine">Объединить выбранные</button>
+      <button class="btn small ghost" data-act="clearWords">Очистить выбор</button>
+    </div>
+    <p class="meta" id="selInfo"></p>
+    <p class="meta">Для генератора лучше вводить английские слова латиницей: из них собираются названия. Русские слова попадают в описание значения.</p>
+  </div>
+</section>
+
+<section id="names">
+  <div class="wrap">
+    <div class="eyebrow">Раздел 4</div>
+    <h2>Генератор названий</h2>
+    <p class="lead">Выберите параметры и нажмите «Придумать название». Каждый запуск собирает новые варианты.</p>
+    <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:24px">
+      <div><label class="field" for="gDir">Направление одежды</label>
+        <select id="gDir"><option>Повседневная</option><option>Спортивная</option><option>Уличная</option><option>Деловая</option><option>Премиальная</option><option>Винтажная</option></select></div>
+      <div><label class="field" for="gChar">Характер бренда</label>
+        <select id="gChar"><option>Минималистичным</option><option>Смелым</option><option>Элегантным</option><option>Необычным</option><option>Спокойным</option><option>Экспериментальным</option></select></div>
+      <div><label class="field" for="gLen">Желаемая длина</label>
+        <select id="gLen"><option value="short">Короткое (4–6 букв)</option><option value="medium" selected>Среднее (6–8 букв)</option><option value="long">Длинное (8–11 букв)</option></select></div>
+      <div><label class="field" for="gLang">Язык названия</label>
+        <select id="gLang"><option>Английский стиль</option><option>Латиница, вымышленное</option></select></div>
+    </div>
+    <label class="field" for="gKw">Дополнительные ключевые слова (через запятую)</label>
+    <input type="text" id="gKw" placeholder="например: ocean, arch, nomad">
+    <div class="row" style="margin-top:18px">
+      <button class="btn" data-act="generate">Придумать название</button>
+      <span class="meta" id="gInfo"></span>
+    </div>
+    <div id="results"></div>
+    <h3 style="margin-top:56px">Сохранённые варианты</h3>
+    <div id="saved"></div>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap">
+    <div class="eyebrow">Раздел 5</div>
+    <h2>Проверь своё название</h2>
+    <p class="lead">Введите название и проверьте его по шести критериям.</p>
+    <div class="row" style="margin-top:24px">
+      <input type="text" id="checkIn" placeholder="Например: Vestara" style="max-width:360px">
+      <button class="btn" data-act="check">Проверить</button>
+    </div>
+    <div id="checkOut" style="margin-top:28px"></div>
+  </div>
+</section>
+
+<section id="style">
+  <div class="wrap">
+    <div class="eyebrow">Раздел 6</div>
+    <h2>Создай визуальный стиль</h2>
+    <p class="lead">Выберите стиль: палитра и шрифт обновят все макеты ниже.</p>
+    <div class="grid3" id="styles" style="margin-top:28px"></div>
+    <h3 style="margin-top:48px">Текстовый логотип</h3>
+    <div class="row" id="logoVars"></div>
+    <div class="card mock" id="logo" style="margin-top:12px"></div>
+    <h3 style="margin-top:48px">Мудборд</h3>
+    <div class="row" id="moods"></div>
+    <div class="mood" id="mood" style="margin-top:12px"></div>
+    <h3 style="margin-top:48px">Макеты</h3>
+    <div class="grid3" id="mockups"></div>
+  </div>
+</section>
+
+<section id="mybrand">
+  <div class="wrap">
+    <div class="eyebrow">Раздел 7</div>
+    <h2>Мой бренд</h2>
+    <p class="lead">Вся работа в одном месте. Всё редактируется и сохраняется в браузере.</p>
+    <div class="grid3" style="grid-template-columns:1fr 1fr;margin-top:28px">
+      <div class="card"><label class="field" for="mName">Название бренда</label><input type="text" id="mName"></div>
+      <div class="card"><label class="field" for="mAud">Целевая аудитория</label><input type="text" id="mAud"></div>
+      <div class="card" style="grid-column:1/-1"><label class="field" for="mConcept">Описание концепции</label><textarea id="mConcept" rows="3"></textarea></div>
+      <div class="card"><h3>Основные ценности</h3><div id="mValues"></div></div>
+      <div class="card"><h3>Ключевые ассоциации</h3><div id="mAssoc" class="meta"></div></div>
+      <div class="card"><h3>Цветовая палитра</h3><div id="mPalette"></div></div>
+      <div class="card"><h3>Вариант логотипа</h3><div id="mLogo" class="mock" style="min-height:120px"></div></div>
+      <div class="card" style="grid-column:1/-1"><h3>Сохранённые идеи</h3><div id="mSaved"></div></div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <button class="btn" data-act="copySummary">Скопировать сводку</button>
+      <button class="btn ghost" data-act="clearAll">Очистить всё</button>
+    </div>
+    <p class="meta">Экспорт в PDF в этом окне недоступен, поэтому сводку можно скопировать и вставить в документ.</p>
+    <textarea id="summaryBox" class="hidden" rows="10" style="margin-top:12px"></textarea>
+  </div>
+</section>
+
+<footer style="padding:40px 6vw;font-size:.8rem;color:var(--grey)">
+  BRANDST. Проверка названия не заменяет юридическую проверку товарного знака и доступности названия: перед запуском проверьте его в базе товарных знаков и доменов.
+</footer>
+
+<div style="padding:0 6vw 36px;font-size:.85rem;color:var(--grey)">Пример похожей работы: <a href="brandst.html" style="color:var(--black)">журнал о названиях брендов →</a></div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const KEY='brandst.v1';
+const DEF={answers:{},words:[],custom:[],combined:[],keywords:'',name:'',saved:[],style:'minimal',logoVariant:0,length:'medium',concept:'',audience:'',values:[],mood:[]};
+let S=JSON.parse(JSON.stringify(DEF));
+let names=[];
+
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+}
+function loadLocal(){try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1900)}
+
+/* ---------- Раздел 2: анкета ---------- */
+const QUIZ=[
+ {id:'type',q:'Какую одежду будет выпускать бренд?',opts:['Повседневную','Спортивную','Уличную','Деловую','Премиальную','Винтажную']},
+ {id:'audience',q:'Для кого создаётся бренд?',opts:['Подростки','Молодёжь','Взрослые','Для всех']},
+ {id:'character',q:'Каким должен быть характер бренда?',opts:['Минималистичным','Смелым','Элегантным','Необычным','Спокойным','Экспериментальным']},
+ {id:'values',q:'Какие ценности будут лежать в его основе?',opts:['Индивидуальность','Свобода самовыражения','Комфорт','Качество','Экологичность'],multi:true}
+];
+const AUD={'Подростки':'подростков','Молодёжь':'молодёжи','Взрослые':'взрослых','Для всех':'людей любого возраста'};
+function isOn(q,o){return q.multi?(S.answers.values||[]).includes(o):S.answers[q.id]===o}
+function renderQuiz(){
+  $('quiz').innerHTML=QUIZ.map(q=>`<div class="card"><h3>${q.q}</h3><div>${q.opts.map(o=>`<button class="chip" aria-pressed="${isOn(q,o)}" data-q="${q.id}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`).join('');
+  const a=S.answers;
+  const done=a.type&&a.audience&&a.character&&(a.values||[]).length;
+  $('concept').innerHTML=done
+    ?`<div class="card" style="margin-top:20px"><div class="eyebrow">Концепция бренда</div><p style="font-size:1.15rem;margin:12px 0">${esc(conceptText())}</p><button class="btn small" data-act="saveConcept">Сохранить концепцию</button></div>`
+    :`<p class="meta" style="margin-top:18px">Ответьте на все вопросы, чтобы получить краткое описание концепции.</p>`;
+}
+function conceptText(){
+  const a=S.answers;
+  return `Бренд одежды с характером «${(a.character||'').toLowerCase()}». Направление: ${(a.type||'').toLowerCase()}, аудитория: ${AUD[a.audience]||'любая'}. В основе: ${(a.values||[]).map(v=>v.toLowerCase()).join(', ')}.`;
+}
+
+/* ---------- Раздел 3: ассоциации ---------- */
+const WORDS={
+ 'Природа':[['Ocean','океан'],['Forest','лес'],['Dune','дюна'],['Stone','камень'],['Moss','мох'],['Wind','ветер']],
+ 'Эмоции':[['Joy','радость'],['Calm','покой'],['Spark','искра'],['Longing','тоска'],['Bliss','блаженство'],['Thrill','трепет']],
+ 'Искусство':[['Canvas','холст'],['Ink','чернила'],['Muse','муза'],['Stroke','мазок'],['Chroma','цвет'],['Form','форма']],
+ 'Культура':[['Atlas','атлас'],['Nomad','кочевник'],['Ritual','ритуал'],['Vintage','винтаж'],['Eden','эдем'],['Lore','предание']],
+ 'Характер':[['Rebel','бунтарь'],['Noble','благородный'],['Bold','смелый'],['Quiet','тихий'],['Wild','дикий'],['Pure','чистый']],
+ 'Архитектура':[['Arch','арка'],['Loft','лофт'],['Vault','свод'],['Grid','сетка'],['Atrium','атриум'],['Pillar','колонна']],
+ 'Абстрактные':[['Void','пустота'],['Echo','эхо'],['Orbit','орбита'],['Drift','дрейф'],['Shift','сдвиг'],['Nova','новое']]
+};
+const TR={};Object.values(WORDS).flat().forEach(([en,ru])=>TR[en.toLowerCase()]=ru);
+let curCat='Природа';
+function renderIdeas(){
+  $('cats').innerHTML=Object.keys(WORDS).map(c=>`<button class="chip" aria-pressed="${c===curCat}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+  const base=WORDS[curCat].map(([en,ru])=>[en.toLowerCase(),`${en} · ${ru}`]);
+  const custom=S.custom.map(w=>[w,w]);
+  const all=[...base,...custom.filter(([w])=>!base.some(([b])=>b===w))];
+  $('wordlist').innerHTML=all.map(([w,label])=>`<button class="chip" aria-pressed="${S.words.includes(w)}" data-word="${esc(w)}">${esc(label)}</button>`).join('');
+  $('selInfo').textContent=S.words.length?`Выбрано слов: ${S.words.length}${S.combined.length>1?'. Основа названия: '+S.combined.map(cap).join(' + '):''}`:'Слова ещё не выбраны.';
+}
+function addCustom(){
+  const raw=$('customIn').value.trim();
+  if(!raw)return;
+  const w=raw.toLowerCase();
+  if(!S.custom.includes(w))S.custom.push(w);
+  if(!S.words.includes(w))S.words.push(w);
+  $('customIn').value='';
+  if(!/^[a-z]+$/.test(w))toast('Слово добавлено. Для генератора нужна латиница.');
+  persist();renderIdeas();
+}
+
+/* ---------- Раздел 4: генератор ---------- */
+const SYL=['ar','el','ni','vo','ka','lu','mi','so','ta','re','zo','ly','qu','ven','ran','lis','nor','ver','dai','ko','ume','sel','tia','bri','mo','fen','lia','ori','kan','dra'];
+const TAIL=['a','o','is','ia','ex','um','el','ine','ora','ix','on','ya','ara','eno'];
+const LEN={short:[4,6],medium:[6,8],long:[8,11]};
+const TONE={'Минималистичным':'calm','Спокойным':'calm','Элегантным':'elegant','Смелым':'bold','Необычным':'bold','Экспериментальным':'bold'};
+const TONE_L={calm:'lmnsaoe',bold:'ktxrgz',elegant:'aeilnr'};
+const ASSOC={calm:['тишина','мягкость','баланс'],bold:['энергия','дерзость','контраст'],elegant:['линии','изящество','воздух']};
+function kwList(){
+  const base=S.combined.length>=2?S.combined:S.words;
+  const extra=(S.keywords||'').split(/[,\s]+/).filter(Boolean);
+  return [...new Set([...base,...extra].map(w=>w.toLowerCase().replace(/[^a-z]/g,'')).filter(w=>w.length>=3))];
+}
+function fit(nm,tone,src){
+  const tl=TONE_L[tone];
+  const hits=[...nm].filter(c=>tl.includes(c)).length;
+  let s=Math.round(hits/nm.length*60);
+  const v=[...nm].filter(c=>'aeiouy'.includes(c)).length/nm.length;
+  s+=(v>=.3&&v<=.6)?20:8;
+  s+=src.length?15:0;
+  s+=nm.length<=7?5:0;
+  return Math.min(100,s+(Math.random()*6|0));
+}
+function describe(c){
+  const parts=c.src.map(w=>`«${cap(w)}» — ${TR[w]||'ваша идея'}`);
+  const meaning=c.src.length?`Производное от ${parts.join(' и ')}`:'Новое слово без прямого перевода: звучание задаёт характер бренда';
+  const how={stem:'корень одного слова и новое окончание',blend:'части двух слов',syl:'сочетание звучных слогов',prefix:'приставка и корень вашего слова'}[c.mode];
+  const ch=(S.answers.character||'вашего бренда').toLowerCase();
+  const explain=`Собрано методом: ${how}. Звучание близко к характеру «${ch}».`;
+  const assoc=[...c.src.map(w=>TR[w]).filter(Boolean),...ASSOC[TONE[S.answers.character]||'calm']].slice(0,4);
+  return {meaning,explain,assoc};
+}
+function generate(n,exclude){
+  const kws=kwList();
+  const [minL,maxL]=LEN[$('gLen').value]||LEN.medium;
+  const tone=TONE[$('gChar').value]||'calm';
+  const seen=new Set(exclude||[]);
+  const out=[];
+  for(let t=0;t<4000&&out.length<n;t++){
+    const mode=pick(['stem','blend','syl','prefix']);
+    const a=pick(kws.length?kws:['vista']);
+    const b=pick(kws.length?kws:['nova']);
+    let raw,src=[];
+    if(mode==='stem'){const k=Math.min(a.length,3+(Math.random()*3|0));raw=a.slice(0,k)+pick(TAIL);src=[a];}
+    else if(mode==='blend'){raw=a.slice(0,(a.length/2|0)+1)+b.slice(-((b.length/2|0)+1));src=[a,b];}
+    else if(mode==='syl'){raw=pick(SYL)+pick(SYL)+(Math.random()<.5?pick(TAIL):'');}
+    else{raw=pick(SYL)+a.slice(-3);src=[a];}
+    const nm=raw.toLowerCase().replace(/[^a-z]/g,'').replace(/(.)\1\1+/g,'$1$1');
+    if(nm.length<minL||nm.length>maxL)continue;
+    if(!/[aeiouy]/.test(nm)||/[^aeiouy]{4,}/.test(nm))continue;
+    if(seen.has(nm))continue;
+    seen.add(nm);
+    const c={name:nm,src,mode};
+    out.push({...c,fit:fit(nm,tone,src),...describe(c)});
+  }
+  return out.sort((x,y)=>y.fit-x.fit).slice(0,12);
+}
+function runGenerate(more){
+  if(!kwList().length){toast('Выберите слова в разделе 3 или введите ключевые слова.');return;}
+  S.keywords=$('gKw').value;persist();
+  const prev=more?names.map(n=>n.name):[];
+  const res=generate(10,prev);
+  if(res.length<10){toast('Для этих настроек мало вариантов. Попробуйте другую длину.');}
+  names=more?res:res;
+  $('gInfo').textContent=`Сгенерировано: ${names.length}`;
+  renderNames();
+  if(names.length)$('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderNames(){
+  if(!names.length){$('results').innerHTML='';return;}
+  $('results').innerHTML=`<div class="row" style="justify-content:space-between;margin:28px 0 12px"><span class="meta">Варианты отсортированы по соответствию концепции</span><button class="btn small ghost" data-act="more">Другие варианты</button></div>
+  <div class="grid3">${names.map((c,i)=>`<article class="card name-card">
+    <div><div class="eyebrow">Вариант ${i+1}</div><div class="name-title">${esc(cap(c.name))}</div></div>
+    <div><p class="meta"><b>Значение:</b> ${esc(c.meaning)}</p><p class="meta"><b>Идея:</b> ${esc(c.explain)}</p>
+      <p class="meta"><b>Соответствие концепции:</b> ${c.fit}%</p><div class="bar"><i style="width:${c.fit}%"></i></div>
+      <p class="meta"><b>Ассоциации:</b> ${c.assoc.map(esc).join(', ')||'—'}</p></div>
+    <div class="row"><button class="btn small ghost" data-act="save" data-i="${i}">Сохранить</button><button class="btn small ghost" data-act="copy" data-i="${i}">Скопировать</button><button class="btn small" data-act="choose" data-i="${i}">Выбрать название</button></div>
+  </article>`).join('')}</div>`;
+}
+function saveName(i){
+  const n=names[i];if(!n)return;
+  const nm=cap(n.name);
+  if(!S.saved.some(s=>s.name===nm))S.saved.unshift({name:nm,meaning:n.meaning});
+  persist();renderSaved();toast('Название сохранено');
+}
+function copyName(i){
+  const nm=cap(names[i]?.name||'');
+  if(!nm)return;
+  navigator.clipboard?.writeText(nm).then(()=>toast('Скопировано'),()=>toast('Выделите название и скопируйте вручную'));
+  if(!navigator.clipboard)toast('Выделите название и скопируйте вручную');
+}
+function chooseName(i){
+  const n=names[i];if(!n)return;
+  S.name=cap(n.name);persist();
+  $('checkIn').value=S.name;
+  renderMy();renderStyle();toast(`Выбрано: ${S.name}`);
+}
+function renderSaved(){
+  $('saved').innerHTML=S.saved.length?S.saved.map((s,i)=>`<div class="li"><div><b>${esc(s.name)}</b><div class="meta">${esc(s.meaning||'')}</div></div><div class="row"><button class="btn small ghost" data-act="useSaved" data-i="${i}">Выбрать</button><button class="btn small ghost" data-act="delSaved" data-i="${i}">Удалить</button></div></div>`).join(''):'<p class="meta">Пока пусто. Сохраняйте понравившиеся варианты.</p>';
+}
+
+/* ---------- Раздел 5: проверка ---------- */
+const COMMON=['shop','style','fashion','brand','wear','cloth','dress','line','store','home','best','new'];
+function checkName(raw){
+  const n=raw.trim().toLowerCase();
+  const letters=n.replace(/[^a-zа-яё]/g,'');
+  const len=letters.length;
+  const vow=[...letters].filter(c=>'aeiouyаеёиоуыэюя'.includes(c)).length;
+  const vr=len?vow/len:0;
+  const cluster=/[^aeiouyаеёиоуыэюя]{3,}/.test(letters);
+  const triple=/(.)\1\1/.test(letters);
+  const uniq=len?new Set(letters).size/len:0;
+  const kw=kwList();
+  const tone=TONE[S.answers.character]||'calm';
+  const toneHits=[...letters].filter(c=>TONE_L[tone].includes(c)).length/Math.max(len,1);
+  const wordHit=kw.some(w=>letters.includes(w.slice(0,3)));
+  const r={};
+  r.ease=Math.min(100,(vr>=.3&&vr<=.6?50:25)+(cluster?0:25)+(len<=7?25:len<=9?12:0));
+  r.memory=Math.min(100,(len>=4&&len<=8?50:len<=10?30:10)+(len<=6?20:0)+(triple?0:15)+(uniq>.6?15:5));
+  r.concept=Math.min(100,(wordHit?50:20)+Math.round(toneHits*50));
+  r.unique=Math.min(100,70-(COMMON.some(c=>letters.includes(c))?35:0)-(len<=3?20:0));
+  r.logo=len<=6?90:len<=8?80:len<=10?60:35;
+  r.social=/^[a-zа-яё]+$/i.test(letters)&&raw.trim()===letters?(len<=15?90:50):40;
+  const crit=[
+    ['ease','Легко ли произносится',r.ease,'Сделайте название более ритмичным: чередуйте гласные и согласные, избегайте стечений из трёх и более согласных.'],
+    ['memory','Просто ли его запомнить',r.memory,'Сократите название и уберите повторы букв. Короткие слова запоминаются лучше.'],
+    ['concept','Соответствует ли концепции',r.concept,'Добавьте в название звучание или корень из выбранных слов в разделе 3.'],
+    ['unique','Отличается ли от конкурентов',r.unique,'Избегайте общих слов fashion-рынка (shop, style, brand, wear). Проверьте название в поиске и в базе товарных знаков.'],
+    ['logo','Хорошо ли выглядит в виде логотипа',r.logo,'Короткое название легче читается в логотипе. Попробуйте до 8 букв.'],
+    ['social','Подходит ли для соцсетей',r.social,'Используйте только буквы, без пробелов и символов, и до 15 знаков: так проще найти аккаунт и домен.']
+  ];
+  const overall=Math.round(crit.reduce((s,c)=>s+c[2],0)/crit.length);
+  const recs=crit.filter(c=>c[2]<70).map(c=>c[3]);
+  return {overall,crit,recs};
+}
+function runCheck(){
+  const v=$('checkIn').value.trim();
+  if(!v){toast('Введите название для проверки.');return;}
+  const res=checkName(v);
+  $('checkOut').innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><div class="eyebrow">Общая оценка</div><div class="name-title" style="font-size:3rem">${res.overall}/100</div><div class="meta">Название: ${esc(v)}</div></div></div>
+  <div style="margin-top:20px">${res.crit.map(c=>`<div style="margin:14px 0"><div class="row" style="justify-content:space-between"><span>${c[1]}</span><span class="meta">${c[2]}</span></div><div class="bar"><i style="width:${c[2]}%"></i></div></div>`).join('')}</div>
+  <h3 style="margin-top:24px">Рекомендации</h3>${res.recs.length?`<ul style="padding-left:18px">${res.recs.map(r=>`<li style="margin:6px 0">${esc(r)}</li>`).join('')}</ul>`:'<p class="meta">Серьёзных замечаний нет. Переходите к проверке в базе товарных знаков.</p>'}
+  <p class="meta" style="margin-top:20px">Эта оценка не заменяет юридическую проверку товарного знака и доступности названия.</p></div>`;
+}
+
+/* ---------- Раздел 6: стиль ---------- */
+const STYLES=[
+ {id:'minimal',name:'Минимализм',pal:['#FFFFFF','#111111','#E8E4DC','#BDB7AB','#6B6B6B'],font:"'Inter',sans-serif",mood:'тихий, воздушный, чистые линии'},
+ {id:'luxury',name:'Роскошь',pal:['#0E0E0E','#C9A96E','#F5EFE3','#3A2F24','#8C7A5B'],font:"'Playfair Display',serif",mood:'глубокий, тёплый, золотой акцент'},
+ {id:'street',name:'Уличная мода',pal:['#111111','#F2F2F2','#FF4D2E','#2B2B2B','#A3A3A3'],font:"'Oswald',sans-serif",mood:'дерзкий, контрастный, городской'},
+ {id:'vintage',name:'Винтаж',pal:['#3B2F2A','#D9C7A7','#A4553A','#6E7F5C','#F1E7D0'],font:"'Cormorant Garamond',serif",mood:'тёплый, состаренный, живой'},
+ {id:'modern',name:'Современный стиль',pal:['#0B0B0F','#F5F5F2','#4F6BFF','#B8C2FF','#1A1A22'],font:"'Montserrat',sans-serif",mood:'цифровой, точный, уверенный'},
+ {id:'romantic',name:'Романтичный стиль',pal:['#FBF3EE','#E6C7C2','#B98A8A','#6F4E4E','#FFFFFF'],font:"'Cormorant Garamond',serif",mood:'нежный, мягкий, с лёгкой дымкой'}
+];
+const MOODS=['Тёплый','Холодный','Строгий','Игривый','Городской','Природный','Ночной','Солнечный'];
+function curStyle(){return STYLES.find(s=>s.id===S.style)||STYLES[0]}
+function nameOrPlaceholder(){return S.name||'Ваше название'}
+function renderStyle(){
+  const st=curStyle();
+  $('styles').innerHTML=STYLES.map(s=>`<button class="tile" aria-pressed="${s.id===st.id}" data-style="${s.id}"><div class="sw" style="margin-bottom:12px">${s.pal.map(c=>`<span style="background:${c}"></span>`).join('')}</div><h3 style="font-size:1.15rem;margin:0">${s.name}</h3><div class="meta">${s.mood}</div></button>`).join('');
+  $('logoVars').innerHTML=['Разреженный','Монограмма','Курсив'].map((l,i)=>`<button class="chip" aria-pressed="${S.logoVariant===i}" data-logo="${i}">${l}</button>`).join('');
+  const v=S.logoVariant;
+  const base=`font-family:${st.font};color:${st.pal[1]};`;
+  const nm=nameOrPlaceholder();
+  let html;
+  if(v===0)html=`<div class="mname" style="${base}letter-spacing:.35em;text-transform:uppercase">${esc(nm)}</div>`;
+  else if(v===1)html=`<div style="display:flex;align-items:center;gap:16px;${base}"><span style="border:2px solid ${st.pal[1]};width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:2.4rem">${esc(nm[0]||'B')}</span><span class="mname" style="font-size:1.6rem">${esc(nm)}</span></div>`;
+  else html=`<div class="mname" style="${base}font-style:italic;letter-spacing:.04em">${esc(nm)}</div>`;
+  $('logo').innerHTML=html;
+  $('logo').style.background=st.pal[0];
+  $('logo').style.border=`1px solid ${st.pal[3]}`;
+  $('moods').innerHTML=MOODS.map(m=>`<button class="chip" aria-pressed="${S.mood.includes(m)}" data-mood="${esc(m)}">${m}</button>`).join('');
+  const p=st.pal;
+  $('mood').innerHTML=[p[0],p[1],p[2],p[3],p[4],p[1],p[3],p[0]].map((c,i)=>`<div style="background:${c};${i===2?'background:linear-gradient(135deg,'+p[2]+','+p[4]+')':''}"></div>`).join('')
+    +`<div style="grid-column:1/-1;padding:12px 0" class="meta">Настроение: ${st.mood}${S.mood.length?'. Слова: '+S.mood.join(', '):''}</div>`;
+  $('mockups').innerHTML=`
+    <div class="card"><div class="eyebrow">Этикетка</div><div class="mock" style="background:${p[0]};color:${p[1]};${base}margin-top:12px;border:1px solid ${p[3]}"><div><div class="mname" style="font-size:1.4rem">${esc(nm)}</div><small style="color:${p[3]}">Сделано с вниманием</small><small style="color:${p[3]}">Размер M · 100% хлопок</small></div></div></div>
+    <div class="card"><div class="eyebrow">Упаковка</div><div class="mock" style="background:${p[2]};color:${p[0]};${base}margin-top:12px"><div><div class="mname" style="font-size:1.6rem">${esc(nm)}</div><small>Коробка · коллекция</small></div></div></div>
+    <div class="card"><div class="eyebrow">Рекламный макет</div><div class="mock" style="background:linear-gradient(120deg,${p[1]} 50%,${p[2]} 50%);color:${p[0]};${base}margin-top:12px"><div><small style="color:inherit">Новая коллекция</small><div class="mname" style="font-size:1.8rem;margin:8px 0">${esc(nm)}</div><small>Создай свой стиль</small></div></div></div>`;
+}
+function renderMy(){
+  $('mName').value=S.name||'';
+  $('mAud').value=S.audience||(AUD[S.answers.audience]?`Для ${AUD[S.answers.audience]}`:'');
+  $('mConcept').value=S.concept||(S.answers.character?conceptText():'');
+  $('mValues').innerHTML=(S.values&&S.values.length?S.values:(S.answers.values||[])).map(v=>`<span class="chip" aria-pressed="true" style="cursor:default">${esc(v)}</span>`).join('')||'<span class="meta">Выберите ценности в разделе 2</span>';
+  $('mAssoc').textContent=S.words.length?S.words.map(cap).join(', '):'Выберите слова в разделе 3';
+  const p=curStyle().pal;
+  $('mPalette').innerHTML=`<div class="sw">${p.map(c=>`<span style="background:${c}"></span>`).join('')}</div><p class="meta">${curStyle().name}</p>`;
+  const st=curStyle();
+  $('mLogo').style.background=st.pal[0];
+  $('mLogo').innerHTML=`<div class="mname" style="font-family:${st.font};color:${st.pal[1]};font-size:1.8rem">${esc(nameOrPlaceholder())}</div>`;
+  $('mSaved').innerHTML=S.saved.length?S.saved.map(s=>`<div class="li"><span>${esc(s.name)}</span><span class="meta">${esc(s.meaning||'')}</span></div>`).join(''):'<p class="meta">Сохранённых идей пока нет.</p>';
+}
+function summaryText(){
+  const st=curStyle();
+  return [
+   `BRANDST — концепция бренда`,
+   `Название: ${S.name||'не выбрано'}`,
+   `Концепция: ${$('mConcept').value||'—'}`,
+   `Целевая аудитория: ${$('mAud').value||'—'}`,
+   `Ценности: ${(S.values&&S.values.length?S.values:(S.answers.values||[])).join(', ')||'—'}`,
+   `Ассоциации: ${S.words.map(cap).join(', ')||'—'}`,
+   `Стиль: ${st.name} (${st.pal.join(', ')})`,
+   `Сохранённые идеи: ${S.saved.map(s=>s.name).join(', ')||'—'}`
+  ].join('\n');
+}
+
+/* ---------- Действия ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-q],[data-o],[data-go],[data-act],[data-cat],[data-word],[data-style],[data-logo],[data-mood]');
+  if(!t)return;
+  if(t.dataset.q){
+    const q=QUIZ.find(x=>x.id===t.dataset.q);const o=t.dataset.o;
+    if(q.multi){const arr=S.answers.values||[];S.answers.values=arr.includes(o)?arr.filter(x=>x!==o):[...arr,o];}
+    else S.answers[q.id]=o;
+    persist();renderQuiz();renderMy();return;
+  }
+  if(t.dataset.go){const el=$(t.dataset.go)||document.getElementById(t.dataset.go);el&&el.scrollIntoView({behavior:'smooth'});return;}
+  if(t.dataset.cat){curCat=t.dataset.cat;renderIdeas();return;}
+  if(t.dataset.word){
+    const w=t.dataset.word;
+    if(S.words.includes(w))S.words=S.words.filter(x=>x!==w);
+    else{if(S.words.length>=8){toast('Не больше 8 слов');return;}S.words.push(w);}
+    persist();renderIdeas();return;
+  }
+  if(t.dataset.style){S.style=t.dataset.style;persist();renderStyle();renderMy();return;}
+  if(t.dataset.logo!==undefined){S.logoVariant=+t.dataset.logo;persist();renderStyle();return;}
+  if(t.dataset.mood){const m=t.dataset.mood;S.mood=S.mood.includes(m)?S.mood.filter(x=>x!==m):[...S.mood,m];persist();renderStyle();return;}
+  const act=t.dataset.act,i=+t.dataset.i;
+  switch(act){
+    case 'addCustom':addCustom();break;
+    case 'combine':
+      if(S.words.length<2){toast('Выберите хотя бы два слова');break;}
+      S.combined=S.words.slice(0,3);persist();renderIdeas();toast('Слова объединены в основу');break;
+    case 'clearWords':S.words=[];S.custom=[];S.combined=[];persist();renderIdeas();break;
+    case 'generate':runGenerate(false);break;
+    case 'more':runGenerate(true);break;
+    case 'save':saveName(i);break;
+    case 'copy':copyName(i);break;
+    case 'choose':chooseName(i);break;
+    case 'useSaved':S.name=S.saved[i].name;persist();renderSaved();renderMy();renderStyle();toast('Название выбрано');break;
+    case 'delSaved':S.saved.splice(i,1);persist();renderSaved();renderMy();break;
+    case 'check':runCheck();break;
+    case 'saveConcept':S.concept=conceptText();persist();renderMy();toast('Концепция сохранена');break;
+    case 'copySummary':{
+      const txt=summaryText();const box=$('summaryBox');box.value=txt;box.classList.remove('hidden');box.select();
+      navigator.clipboard?.writeText(txt).then(()=>toast('Сводка скопирована'),()=>toast('Сводка выделена: скопируйте её вручную'));
+      if(!navigator.clipboard)toast('Сводка выделена: скопируйте её вручную');
+      break;}
+    case 'clearAll':
+      if(t.dataset.confirm!=='1'){t.dataset.confirm='1';t.textContent='Точно очистить?';toast('Нажмите ещё раз, чтобы очистить');setTimeout(()=>{t.dataset.confirm='';t.textContent='Очистить всё'},3000);break;}
+      S=JSON.parse(JSON.stringify(DEF));names=[];persist();renderAll();toast('Всё очищено');break;
+  }
+});
+
+function bindMyFields(){
+  $('mName').addEventListener('input',e=>{S.name=e.target.value;persist();renderStyle();});
+  $('mAud').addEventListener('input',e=>{S.audience=e.target.value;persist();});
+  $('mConcept').addEventListener('input',e=>{S.concept=e.target.value;persist();});
+  $('checkIn').addEventListener('keydown',e=>{if(e.key==='Enter')runCheck();});
+  $('customIn').addEventListener('keydown',e=>{if(e.key==='Enter')addCustom();});
+  $('gKw').addEventListener('change',e=>{S.keywords=e.target.value;persist();});
+}
+function renderAll(){
+  renderQuiz();renderIdeas();renderSaved();renderStyle();renderMy();
+  $('checkIn').value=S.name||'';
+  $('gKw').value=S.keywords||'';
+  $('mName').value=S.name||'';
+}
+
+function boot(d){
+  if(d&&typeof d==='object'&&Object.keys(d).length)Object.assign(S,d);
+  loadLocal();
+  bindMyFields();
+  renderAll();
+}
+const hot=window.claude?.hot;
+if(hot?.ready)hot.ready(async d=>boot(d));
+else boot(hot?.data??{});
+</script>
+</body>
+</html>
