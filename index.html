@@ -35,6 +35,7 @@ nav a:hover{border-bottom-color:var(--black)}
 .chip:hover{border-color:var(--black)}
 .chip[aria-pressed="true"]{background:var(--black);color:var(--white);border-color:var(--black)}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.cols2{grid-template-columns:1fr 1fr}
 .hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(120deg,#fff 0%,var(--milk) 55%,var(--beige) 100%);text-align:center}
 .hero .wrap{width:100%}
 input[type=text],textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);background:#fff;font:inherit;color:var(--black);border-radius:0}
@@ -61,7 +62,7 @@ label.field{display:block;margin:14px 0 6px;font-size:.85rem;color:var(--grey)}
 .mood{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .mood div{aspect-ratio:1/1}
 .li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-@media (max-width:640px){.mood{grid-template-columns:repeat(2,1fr)} section{padding:72px 5vw} nav ul{gap:12px}}
+@media (max-width:640px){.mood{grid-template-columns:repeat(2,1fr)} .cols2{grid-template-columns:1fr} section{padding:72px 5vw} nav ul{gap:12px} h1{letter-spacing:.01em} .li{flex-wrap:wrap;word-break:break-word} .btn{padding-left:14px;padding-right:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -115,7 +116,7 @@ label.field{display:block;margin:14px 0 6px;font-size:.85rem;color:var(--grey)}
     <div class="eyebrow">Раздел 2</div>
     <h2>Определи свой бренд</h2>
     <p class="lead">Выберите ответы. Их можно менять в любой момент.</p>
-    <div id="quiz" class="grid3" style="grid-template-columns:1fr 1fr;margin-top:32px"></div>
+    <div id="quiz" class="grid3 cols2" style="margin-top:32px"></div>
     <div id="concept"></div>
   </div>
 </section>
@@ -200,7 +201,7 @@ label.field{display:block;margin:14px 0 6px;font-size:.85rem;color:var(--grey)}
     <div class="eyebrow">Раздел 7</div>
     <h2>Мой бренд</h2>
     <p class="lead">Вся работа в одном месте. Всё редактируется и сохраняется в браузере.</p>
-    <div class="grid3" style="grid-template-columns:1fr 1fr;margin-top:28px">
+    <div class="grid3 cols2" style="margin-top:28px">
       <div class="card"><label class="field" for="mName">Название бренда</label><input type="text" id="mName"></div>
       <div class="card"><label class="field" for="mAud">Целевая аудитория</label><input type="text" id="mAud"></div>
       <div class="card" style="grid-column:1/-1"><label class="field" for="mConcept">Описание концепции</label><textarea id="mConcept" rows="3"></textarea></div>
